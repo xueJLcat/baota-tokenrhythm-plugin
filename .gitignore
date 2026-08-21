@@ -1,0 +1,14 @@
+# opencode 工作目录
+.opencode/
+
+# Python
+__pycache__/
+*.pyc
+
+# 运行时产物(只存在于 /www/server/panel/plugin/tokenrhythm/,本仓库不应出现)
+accounts.dat
+log/
+
+# 编辑器/系统杂项
+*.swp
+.DS_Store
