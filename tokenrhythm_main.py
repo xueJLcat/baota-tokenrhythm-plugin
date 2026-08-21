@@ -35,6 +35,7 @@
 # v1.42: 审计修复——透视图 sizePerspBody 隐藏页签测量页头高度为 0 致 body 定长偏大(进入页签底部撑出滚动), 改仅页签可见时测量并在进入页签时补测; 环比上期无数据(null)时徽标对齐「新增」语义(纯前端, 后端仅同步版本号)
 # v1.43: 免责申明页签——新增第 11 页签(静态纯展示): 项目 GitHub 地址(外链+一键复制)、完整免责声明条款(非隶属/合规自负/凭据保管责任/按现状无担保/责任限制/数据参考性/开源更新/不可抗力/条款接受); README 免责声明同步扩充完整版(纯前端, 后端仅同步版本号)
 # v1.44: 免责申明扩展——免责条款 10 条扩至 16 条: 新增知识产权与商标声明、隐私与个人信息声明、二次分发与修改版声明(唯一官方渠道)、第三方依赖与上游服务依赖声明、适用主体与未成年人禁用、条款可分割性与争议解决; 责任限制补充免费提供免责表述; README 免责声明同步扩充(纯前端, 后端仅同步版本号)
+# v1.45: 环比页签底部留白修复——参考账号透视图定高逻辑: 页头下内容包入 .tr-ratio-body, 高度 JS 实测(弹层内容高-页签栏-页头)占满页签, 两行对比图 flex:1 均分剩余高度(替代 210px 定高), 空态卡同步撑满; sizeRatioBody 随 fitLayer/窗口缩放与 setTab 进入页签联动(纯前端, 后端仅同步版本号)
 
 import os
 import json
@@ -51,7 +52,7 @@ import public
 
 
 class tokenrhythm_main:
-    _VERSION = '1.44'
+    _VERSION = '1.45'
     _PLUGIN_DIR = os.path.join(public.get_plugin_path(), 'tokenrhythm')
     _DATA_FILE = os.path.join(_PLUGIN_DIR, 'accounts.dat')
     _ARCHIVE_FILE = os.path.join(_PLUGIN_DIR, 'history.dat')

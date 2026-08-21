@@ -4,7 +4,7 @@
   "tip": "lib",
   "type": "扩展",
   "ps": "基元律动(TokenRhythm/tokenrhythm.studio)多账号凭据管理:批量导入、余额查询、API Key 管理与用量查询",
-  "versions": "1.44",
+  "versions": "1.45",
   "checks": "/www/server/panel/plugin/tokenrhythm",
   "author": "baota-rhythm-plugin",
   "home": "https://tokenrhythm.studio",

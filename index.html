@@ -1,4 +1,4 @@
-<!-- TokenRhythm 账号管理(tokenrhythm) v1.44 | v1.44 新增: 免责申明扩展——免责条款 10 条扩至 16 条: 新增知识产权与商标声明、隐私与个人信息声明、二次分发与修改版声明(唯一官方渠道)、第三方依赖与上游服务依赖声明、适用主体与未成年人禁用、条款可分割性与争议解决; 责任限制补充免费提供的免责表述; README 免责声明同步扩充(纯前端, 后端仅同步版本号) | v1.43 新增: 免责申明页签——新增第 11 页签, 静态纯展示页: 项目 GitHub 地址(外链+一键复制)、完整免责申明条款(第三方非官方、按现状提供不担保、责任限制、凭据安全与合规使用责任自负、安装使用即视为同意全部条款等); README 免责声明同步扩充完整版(纯前端, 后端仅同步版本号) | v1.42 修订: 审计修复两处——①透视图 body 定长修复: sizePerspBody 在页签隐藏时测量页头高度得 0, 算出的固定高度偏大(页头高度被漏减), 从其他页签进入透视图时底部撑出滚动条, 改为仅页签可见时测量、setTab 进入页签时补测一次(窗口缩放 fitLayer 联动不变); ②环比指标卡: 上期无数据(null)时徽标与上期为 0 一致标「新增」(此前仅 prev===0 触发, null 落「—」与卡内「上期 --」语义不一致) | v1.41 新增: 环比页签——新增第 10 页签, 日环比/周环比/月环比三档切换, 基于趋势快照的同期对比(本期 [周期起点, 当前] 对上期等长同期窗口; 累计指标取区间增量, 余额/账号数取期末值, 聚合含已删除账号留存); 六指标卡(本期值/上期值/环比幅度徽标) + 消耗/调用/Token/余额四张上期本期对比图; 后端新增 GetChainRatio 只读接口(复用 snapshots 数据, 不新增采集) | v1.40 修订: 透视图高度改固定值——.tr-persp-body 高度由 JS 实测(弹层内容高 - 页签栏 - 页头), 与插件弹层同高稳定占满, 随 fitLayer/窗口缩放同步重设(替代 v1.39 纯弹性撑高) | v1.39 修订: 账号透视图优化——页签/页头/卡片标题去眼睛图标纯文字, 最大对比上限 20 提升至 30(配色板扩至 30 色, 前后端上限同步), 默认透视窗口改为 1 天, 图表与账号列表改为弹性占满页签全高(页签下方空白消除, 窗口缩放随 fitLayer 联动 resize) | v1.38 修订: 统计页签两表三角箭头排序——「按账号名统计」(账号名/在册/已删/余额/累计消耗/消耗占比/调用次数/失败率/输入Tokens/输出Tokens/最近活跃)与「已删除账号」(备注/账号名/删除时余额/消耗/调用/删除时间)表头新增点击排序, 交互对齐账号管理列表(首点升序▲、再点降序▼、换列复位, 三角箭头同 bt_tools 视觉), GetStats 数据一次拉全后纯前端本地排序不新增请求, 重载(归档单删/清空)后保持排序态 | v1.37 修订: 账号透视图——新增第 9 页签, 多选账号(≤20, 在册+已删除历史留存同列)每账号一条折线同屏对比, 六维度切换+归一化/对数坐标开关, 已删除账号曲线按 deleted_at 截断(后端新增 GetTrendCompare 只读批量接口) | v1.36 修订: 趋势聚合口径拆分——下拉新增「全部账号及删除(聚合)」(在册+已删除历史留存, 默认口径与旧版一致), 原「全部账号(聚合)」改为仅聚合在册账号 | v1.35 修订: 邀请弹窗留白修复——弹窗由固定高度(660px)改为仅约束宽度、高度随内容自适应(layer 高度保持 auto, 内容增高不裁剪, 与账号详情弹窗同模式), 末节区块去除底部边距 | v1.34 修订: 操作列挤兑修复——新增「邀请」后 5 个操作超出 190px 固定列宽被挤兑换行, 操作列加宽至 232px(实测 5 动作+分隔符内容约 186px, 面板 border-box 下 td padding 另占 16px)并对操作链接强制单行 | v1.33 新增: 邀请推广查询——账号表操作列新增「邀请」入口, 弹窗按需实时查询上游 /api/referrals/me(邀请码点击复制、今日额度/单人奖励/终身已奖与剩余、资格/结算/公开页等标志)与 /api/referrals/records(受邀人/状态/我的奖励/时间, 服务端分页上一页/下一页), 不落缓存不增加刷新负担 | v1.32 修订: bt.confirm 弹层不自动关闭(TokenRhythm.ask 封装) | v1.31 新增: 多彩生动化设计——总览/统计/详情指标卡多彩着色、echarts 渐变面积与柱渐变+入场动画、排行/到期/日志/导入行错列入场、排行/统计六卡/详情弹窗/预警汇总/导入结果数字滚动、自绘彩色 toast(置顶于弹窗之上)、刷新按钮旋转态、页头徽章 hot 脉冲与变化 bump、状态徽章渐变与低余额/异常脉冲点、账号删除与归档删除行淡出、进度条流光与淡出收尾、主操作按钮品牌渐变、页签墨条渐变、排行前三名奖牌强化、暗色板(tr-dark 预留)与 prefers-reduced-motion 降级 | v1.30 修订: 趋势操作区挤兑修复(范围/粒度下拉固定宽度, 描述文案精简) | v1.29 修订: 第三轮审计修复——余额总览失败态重试/到期预警失败复位汇总卡/页头徽章失败保留/单账号刷新与详情重查后失效 accountsCache/定时刷新区间下拉兼容历史值 | v1.28 修订: 删除账号不再清除趋势数据(留存期与统计页「已删除账号」归档一致), 趋势下拉新增「已删除账号」分组回看历史曲线, 聚合曲线纳入留存序列 | v1.27 修订: 预警中心页签/标题去图标纯文字, 低余额账号 Key 清单阈值页签内可维护(输入+保存, 默认 ¥5, 独立于账号管理阈值), 查询按阈值筛选 | v1.26 修订: 「到期预警」页签更名「预警中心」, 新增余额耗尽(可用余额 ≤ 0)账号 Key 清单手动查询表 | v1.25 修订: Key 用量弹窗失败重试按原模式重跑(汇总卡不残留骨架/明细不误追加)、阈值 0 兜底语义、详情账号状态兜底文案按五态映射、全重复导入留痕 | v1.24 修订: 趋势失败序列并入中断、编辑清空设备/备注修复、旧快照兼容、Key 页签创建/删除联动、趋势残留 scope 复位、echarts 防重复注入 | v1.23 修订: 账号趋势图也走桶网格, 粒度/窗口切换全五图联动 | v1.22 修订: 趋势筛选联动修复(单账号粒度/窗口生效)+窗口新增 3 天选项,默认 1 天 | v1.21 修订: 统计页签按账号名统计新增「失败率」列 | v1.20 修订: 定时刷新间隔新增 10/15 分钟选项 | v1.19 修订: 审计修复(数字列防断行/千分位动效/排行口径标注/文案精确化/快照降采样) | v1.18 修订: 余额排行按账号状态多彩着色 | v1.17 修订: 账号列表新增单次均价列(两位小数) | v1.16 修订: 审计修复(状态权威化/阈值兜底/空态/节流/原子写配套) | v1.15 修订: 统计仅保留已删除账号单条删除 | v1.14 修订: 统计页签按行删除(按账号名清除/归档单删) | v1.13 修订: 账号列表筛选排序/低余额预警/异常标记/调用列 | v1.12 修订: 审计修复(锁判空/刷新守卫/cron 原子化/趋势 carry/指纹校验) | v1.11 修订: 每次刷新存点/趋势颗粒度可选(分钟/小时/自动)+1 天窗口/统计卡片充满高度 | v1.10 修订: 趋势页签(5 图)/定时刷新/成本统计 | v1.9 修订: 到期预警独立页签/API Key 改为手动查询 | v1.8 修订: echarts 实例关闭时销毁/空态文案复位 | v1.7 修订: 操作日志独立页签 | v1.6 修订: 余额趋势图(快照+echarts) | v1.5 修订: 精简头部/去全屏/导入固定跳过重复/日志与归档清空 | v1.4 修订: 总览卡片换位/批量并发提速/统计日志页签 | v1.3 修订: 统一页头/状态徽章/多选批量/每页条数/手动总览 | v1.2 修订: 凭据/备注/Key 名称可选化, 状态三态化 | v1.1 修订: 复制修复、请求错误容错分流、表格闪烁与动效优化、总览刷新节流、导入同批查重 -->
+<!-- TokenRhythm 账号管理(tokenrhythm) v1.45 | v1.45 修订: 环比页签底部留白修复——参考账号透视图定高逻辑: 页头下内容包入 .tr-ratio-body, 高度 JS 实测(弹层内容高 - 页签栏 - 页头)占满页签, 两行对比图 flex:1 均分剩余高度(替代 210px 定高), 空态卡同步撑满; sizeRatioBody 随 fitLayer/窗口缩放与 setTab 进入页签联动(纯前端, 后端仅同步版本号) | v1.44 新增: 免责申明扩展——免责条款 10 条扩至 16 条: 新增知识产权与商标声明、隐私与个人信息声明、二次分发与修改版声明(唯一官方渠道)、第三方依赖与上游服务依赖声明、适用主体与未成年人禁用、条款可分割性与争议解决; 责任限制补充免费提供的免责表述; README 免责声明同步扩充(纯前端, 后端仅同步版本号) | v1.43 新增: 免责申明页签——新增第 11 页签, 静态纯展示页: 项目 GitHub 地址(外链+一键复制)、完整免责申明条款(第三方非官方、按现状提供不担保、责任限制、凭据安全与合规使用责任自负、安装使用即视为同意全部条款等); README 免责声明同步扩充完整版(纯前端, 后端仅同步版本号) | v1.42 修订: 审计修复两处——①透视图 body 定长修复: sizePerspBody 在页签隐藏时测量页头高度得 0, 算出的固定高度偏大(页头高度被漏减), 从其他页签进入透视图时底部撑出滚动条, 改为仅页签可见时测量、setTab 进入页签时补测一次(窗口缩放 fitLayer 联动不变); ②环比指标卡: 上期无数据(null)时徽标与上期为 0 一致标「新增」(此前仅 prev===0 触发, null 落「—」与卡内「上期 --」语义不一致) | v1.41 新增: 环比页签——新增第 10 页签, 日环比/周环比/月环比三档切换, 基于趋势快照的同期对比(本期 [周期起点, 当前] 对上期等长同期窗口; 累计指标取区间增量, 余额/账号数取期末值, 聚合含已删除账号留存); 六指标卡(本期值/上期值/环比幅度徽标) + 消耗/调用/Token/余额四张上期本期对比图; 后端新增 GetChainRatio 只读接口(复用 snapshots 数据, 不新增采集) | v1.40 修订: 透视图高度改固定值——.tr-persp-body 高度由 JS 实测(弹层内容高 - 页签栏 - 页头), 与插件弹层同高稳定占满, 随 fitLayer/窗口缩放同步重设(替代 v1.39 纯弹性撑高) | v1.39 修订: 账号透视图优化——页签/页头/卡片标题去眼睛图标纯文字, 最大对比上限 20 提升至 30(配色板扩至 30 色, 前后端上限同步), 默认透视窗口改为 1 天, 图表与账号列表改为弹性占满页签全高(页签下方空白消除, 窗口缩放随 fitLayer 联动 resize) | v1.38 修订: 统计页签两表三角箭头排序——「按账号名统计」(账号名/在册/已删/余额/累计消耗/消耗占比/调用次数/失败率/输入Tokens/输出Tokens/最近活跃)与「已删除账号」(备注/账号名/删除时余额/消耗/调用/删除时间)表头新增点击排序, 交互对齐账号管理列表(首点升序▲、再点降序▼、换列复位, 三角箭头同 bt_tools 视觉), GetStats 数据一次拉全后纯前端本地排序不新增请求, 重载(归档单删/清空)后保持排序态 | v1.37 修订: 账号透视图——新增第 9 页签, 多选账号(≤20, 在册+已删除历史留存同列)每账号一条折线同屏对比, 六维度切换+归一化/对数坐标开关, 已删除账号曲线按 deleted_at 截断(后端新增 GetTrendCompare 只读批量接口) | v1.36 修订: 趋势聚合口径拆分——下拉新增「全部账号及删除(聚合)」(在册+已删除历史留存, 默认口径与旧版一致), 原「全部账号(聚合)」改为仅聚合在册账号 | v1.35 修订: 邀请弹窗留白修复——弹窗由固定高度(660px)改为仅约束宽度、高度随内容自适应(layer 高度保持 auto, 内容增高不裁剪, 与账号详情弹窗同模式), 末节区块去除底部边距 | v1.34 修订: 操作列挤兑修复——新增「邀请」后 5 个操作超出 190px 固定列宽被挤兑换行, 操作列加宽至 232px(实测 5 动作+分隔符内容约 186px, 面板 border-box 下 td padding 另占 16px)并对操作链接强制单行 | v1.33 新增: 邀请推广查询——账号表操作列新增「邀请」入口, 弹窗按需实时查询上游 /api/referrals/me(邀请码点击复制、今日额度/单人奖励/终身已奖与剩余、资格/结算/公开页等标志)与 /api/referrals/records(受邀人/状态/我的奖励/时间, 服务端分页上一页/下一页), 不落缓存不增加刷新负担 | v1.32 修订: bt.confirm 弹层不自动关闭(TokenRhythm.ask 封装) | v1.31 新增: 多彩生动化设计——总览/统计/详情指标卡多彩着色、echarts 渐变面积与柱渐变+入场动画、排行/到期/日志/导入行错列入场、排行/统计六卡/详情弹窗/预警汇总/导入结果数字滚动、自绘彩色 toast(置顶于弹窗之上)、刷新按钮旋转态、页头徽章 hot 脉冲与变化 bump、状态徽章渐变与低余额/异常脉冲点、账号删除与归档删除行淡出、进度条流光与淡出收尾、主操作按钮品牌渐变、页签墨条渐变、排行前三名奖牌强化、暗色板(tr-dark 预留)与 prefers-reduced-motion 降级 | v1.30 修订: 趋势操作区挤兑修复(范围/粒度下拉固定宽度, 描述文案精简) | v1.29 修订: 第三轮审计修复——余额总览失败态重试/到期预警失败复位汇总卡/页头徽章失败保留/单账号刷新与详情重查后失效 accountsCache/定时刷新区间下拉兼容历史值 | v1.28 修订: 删除账号不再清除趋势数据(留存期与统计页「已删除账号」归档一致), 趋势下拉新增「已删除账号」分组回看历史曲线, 聚合曲线纳入留存序列 | v1.27 修订: 预警中心页签/标题去图标纯文字, 低余额账号 Key 清单阈值页签内可维护(输入+保存, 默认 ¥5, 独立于账号管理阈值), 查询按阈值筛选 | v1.26 修订: 「到期预警」页签更名「预警中心」, 新增余额耗尽(可用余额 ≤ 0)账号 Key 清单手动查询表 | v1.25 修订: Key 用量弹窗失败重试按原模式重跑(汇总卡不残留骨架/明细不误追加)、阈值 0 兜底语义、详情账号状态兜底文案按五态映射、全重复导入留痕 | v1.24 修订: 趋势失败序列并入中断、编辑清空设备/备注修复、旧快照兼容、Key 页签创建/删除联动、趋势残留 scope 复位、echarts 防重复注入 | v1.23 修订: 账号趋势图也走桶网格, 粒度/窗口切换全五图联动 | v1.22 修订: 趋势筛选联动修复(单账号粒度/窗口生效)+窗口新增 3 天选项,默认 1 天 | v1.21 修订: 统计页签按账号名统计新增「失败率」列 | v1.20 修订: 定时刷新间隔新增 10/15 分钟选项 | v1.19 修订: 审计修复(数字列防断行/千分位动效/排行口径标注/文案精确化/快照降采样) | v1.18 修订: 余额排行按账号状态多彩着色 | v1.17 修订: 账号列表新增单次均价列(两位小数) | v1.16 修订: 审计修复(状态权威化/阈值兜底/空态/节流/原子写配套) | v1.15 修订: 统计仅保留已删除账号单条删除 | v1.14 修订: 统计页签按行删除(按账号名清除/归档单删) | v1.13 修订: 账号列表筛选排序/低余额预警/异常标记/调用列 | v1.12 修订: 审计修复(锁判空/刷新守卫/cron 原子化/趋势 carry/指纹校验) | v1.11 修订: 每次刷新存点/趋势颗粒度可选(分钟/小时/自动)+1 天窗口/统计卡片充满高度 | v1.10 修订: 趋势页签(5 图)/定时刷新/成本统计 | v1.9 修订: 到期预警独立页签/API Key 改为手动查询 | v1.8 修订: echarts 实例关闭时销毁/空态文案复位 | v1.7 修订: 操作日志独立页签 | v1.6 修订: 余额趋势图(快照+echarts) | v1.5 修订: 精简头部/去全屏/导入固定跳过重复/日志与归档清空 | v1.4 修订: 总览卡片换位/批量并发提速/统计日志页签 | v1.3 修订: 统一页头/状态徽章/多选批量/每页条数/手动总览 | v1.2 修订: 凭据/备注/Key 名称可选化, 状态三态化 | v1.1 修订: 复制修复、请求错误容错分流、表格闪烁与动效优化、总览刷新节流、导入同批查重 -->
 <style>
 	/* ========== 色板与基础 --tr-* 变量定义在 .tokenrhythm 上 ========== */
 	/* .tr-vars 与 .tokenrhythm 共享同一套变量: layer 弹窗挂在 body 下,
@@ -384,14 +384,24 @@
 	#pane-stats .tr-table-wrap thead th{position:sticky;top:0;z-index:2;background:#fafbfc;box-shadow:inset 0 -1px 0 var(--tr-line);}
 	#pane-stats .tr-stats-cards{flex:none;}
 	/* 环比页签: 指标卡(复用 tr-stat-mini) + 环比幅度徽标 */
-	#pane-ratio .tr-ratio-window{margin:0 0 10px;font-size:12px;}
+	#pane-ratio .tr-ratio-window{margin:0;font-size:12px;}
 	.tr-ratio-cards .tr-stat-mini .v{font-size:18px;}
 	.tr-ratio-sub{font-size:11px;color:var(--tr-sub);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 	.tr-ratio-badge{display:inline-block;margin-top:6px;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;}
 	.tr-ratio-badge.up{background:#e8f7ec;color:#157d2c;}
 	.tr-ratio-badge.down{background:#fdeeeb;color:#c0392b;}
 	.tr-ratio-badge.flat{background:#eef1f5;color:#8a94a6;}
-	#pane-ratio .tr-trend-box{height:210px;}
+	#pane-ratio .tr-trend-box{flex:1;height:auto;min-height:110px;}
+	/* 环比页签占满页签全高(参考透视图定高逻辑): body 高度 JS 实测, 两行对比图均分剩余高度, 底部留白消除 */
+	.tr-ratio-body{display:flex;flex-direction:column;gap:10px;min-height:0;}
+	.tr-ratio-body .tr-ratio-window{flex:none;}
+	.tr-ratio-body .tr-stats-cards{flex:none;margin-bottom:0;}
+	.tr-ratio-body > .tr-ov-cols{flex:1;min-height:0;}
+	.tr-ratio-body .tr-ov-cols > .tr-card{display:flex;flex-direction:column;margin-bottom:0;min-height:0;}
+	.tr-ratio-body .tr-ov-cols > .tr-card > .tr-card-body{flex:1;display:flex;flex-direction:column;min-height:0;}
+	#tr_ratio_empty_card{flex:1;display:flex;flex-direction:column;margin-bottom:0;min-height:0;}
+	#tr_ratio_empty_card > .tr-card-body{flex:1;display:flex;align-items:center;justify-content:center;}
+	#tr_ratio_empty_card .tr-trend-empty{padding:10px;}
 	.tr-subtxt{font-size:10.5px;color:var(--tr-sub);}
 	.tr-oplog-row{display:flex;gap:12px;padding:6px 2px;border-bottom:1px dashed #eef1f5;font-size:12px;}
 	.tr-oplog-row{animation:trPaneIn .28s ease both;}
@@ -682,6 +692,7 @@
 				<button class="btn btn-default btn-sm" id="tr_ratio_reload"><span class="glyphicon glyphicon-refresh"></span> 刷新</button>
 			</div>
 		</div>
+		<div class="tr-ratio-body">
 		<div class="tr-ratio-window tr-subtxt" id="tr_ratio_window"></div>
 		<div class="tr-stats-cards tr-ratio-cards" id="tr_ratio_cards"></div>
 		<div class="tr-card" id="tr_ratio_empty_card" style="display:none">
@@ -718,6 +729,7 @@
 				</div>
 				<div class="tr-card-body"><div class="tr-trend-box" id="tr_ratio_balance"></div></div>
 			</div>
+		</div>
 		</div>
 	</div>
 
@@ -941,7 +953,7 @@
 					<button class="btn btn-default btn-sm" id="tr_gh_copy"><span class="glyphicon glyphicon-duplicate"></span> 复制地址</button>
 				</div>
 				<div class="tr-about-meta">
-					<span>当前版本 <b>v1.44</b></span>
+					<span>当前版本 <b>v1.45</b></span>
 					<span>上游平台 <b>tokenrhythm.studio(基元律动)</b></span>
 					<span>适用面板 <b>BT-Panel 13.x(Linux)</b></span>
 					<span>代码开源 <b>欢迎审阅与 Star</b></span>
@@ -1318,6 +1330,7 @@
 			});
 			that.positionInk();
 			that.sizePerspBody();
+			that.sizeRatioBody();
 		},
 		// v1.40: 透视图固定高度——body 高度 = 弹层内容高 - 页签栏 - 页头(与插件弹层同高, 随 fitLayer/窗口缩放同步)
 		// v1.42: 页签隐藏时页头 outerHeight 测得 0, 算出的定长偏大(进入页签底部撑出滚动)——仅页签可见时测量, 进入页签时补测
@@ -1330,6 +1343,17 @@
 			if (!$content.length) return;
 			var avail = $content.height() - ($('#tr_tabs').outerHeight(true) || 0) - ($('#pane-perspective .tr-page-head').outerHeight(true) || 0);
 			if (avail > 0) $('#pane-perspective .tr-persp-body').css('height', avail + 'px');
+		},
+		// v1.45: 环比页签占满全高(同透视图定高逻辑): body 高度 = 弹层内容高 - 页签栏 - 页头, 底部留白消除
+		sizeRatioBody: function () {
+			var that = this;
+			var $l = that.layerEl();
+			if (!$l.length) return;
+			if (!$('#pane-ratio').hasClass('active')) return;
+			var $content = $l.find('.layui-layer-content');
+			if (!$content.length) return;
+			var avail = $content.height() - ($('#tr_tabs').outerHeight(true) || 0) - ($('#pane-ratio .tr-page-head').outerHeight(true) || 0);
+			if (avail > 0) $('#pane-ratio .tr-ratio-body').css('height', avail + 'px');
 		},
 		positionInk: function () {
 			var ink = document.getElementById('tr_tab_ink');
@@ -1360,6 +1384,7 @@
 			} else if (name === 'trend') {
 				that.loadTrend();
 			} else if (name === 'ratio') {
+				that.sizeRatioBody(); // 页签可见后测量才准确(隐藏时页头高度为 0)
 				that.loadRatio();
 			} else if (name === 'keys') {
 				// 进入页签仅准备账号下拉, Key 列表改为手动「查询」
@@ -3285,7 +3310,7 @@
 				html += '<option value="' + that.esc(row.access_key) + '">' + that.esc(row.remark) + '</option>';
 			});
 			if ((that._trendArchive || []).length) {
-				html += '<optgroup label="已删除账号(历史留存)">';
+				html += '<optgroup label="已删除账号">';
 				$.each(that._trendArchive, function (i, e) {
 					html += '<option value="' + that.esc(e.access_key) + '">' + that.esc(e.remark || e.name || '(未命名)') + '</option>';
 				});
