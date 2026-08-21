@@ -158,7 +158,7 @@ baota-rhythm-plugin/
 ├── repair.sh              # 修复钩子(转调 install.sh)
 ├── deploy.sh              # 开发模式同步部署脚本(仅开发用)
 ├── icon.png               # 插件图标
-├── TokenRhythm-余额与APIKey接口说明.md   # 上游接口契约文档
+├── screen-shot/           # README 界面截图
 └── README.md
 ```
 
@@ -225,11 +225,7 @@ crontab ──► refresh_task.py(定时刷新, 复用同一后端类)
 
 ### 前端
 
-单文件 `index.html`(约 3900 行):jQuery + 面板自带 bt_tools/layer;echarts 按需懒加载(面板 `/static/js/echarts.min.js`,缺失时降级为文字提示);十页签 + fitLayer 自适应弹窗(最大 1560×1100,支持全屏);自绘 toast/下拉菜单/进度条,兼容 `prefers-reduced-motion`。
-
-### 上游接口契约
-
-本插件对接基元律动(TokenRhythm / tokenrhythm.studio)上游接口:账号与余额 `/api/me`、用量汇总 `/api/usage-summary`、API Key `/api/api-keys`(创建/删除/`<id>/usage-panel` 用量)、邀请推广 `/api/referrals/me` 与 `/api/referrals/records`(2026-08-07 生产环境实测验证)。
+单文件 `index.html`(约 3900 行):jQuery + 面板自带 bt_tools/layer;echarts 按需懒加载(面板 `/static/js/echarts.min.js`,缺失时降级为文字提示);十一页签 + fitLayer 自适应弹窗(最大 1560×1100,支持全屏);自绘 toast/下拉菜单/进度条,兼容 `prefers-reduced-motion`。
 
 ---
 
